@@ -565,3 +565,14 @@ button.roll-btn {
     margin-top: -12px;
   }
   .row.bottom .checker {
+    margin-bottom: -12px;
+  }
+  .checker.mini {
+    display: none;
+  }
+  .die {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+}
