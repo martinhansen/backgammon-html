@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Backgammon">
+  <title>Backgammon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="turn-pill" id="turnPill">
+      <span class="turn-dot p1" id="turnDot"></span>
+      <span id="status">Ready to Play</span>
+    </div>
+
+    <div class="controls">
+      <button class="roll-btn" id="rollBtn" disabled>Roll Dice</button>
+      <button id="undoBtn" disabled>Undo</button>
+      <select id="modeSelect">
+        <option value="ai">vs AI</option>
+        <option value="pvp">2 Players</option>
+      </select>
+      <button class="primary" id="newGameBtn">New</button>
+    </div>
+  </header>
+
+  <main class="game-area">
+    <div class="board-frame">
+      <!-- Left Half (Points 13-18 top, 12-7 bottom) -->
+      <div class="half" id="leftHalf">
+        <div class="row top" id="topLeft"></div>
+        <div class="board-dice-overlay" id="diceLeft"></div>
+        <div class="row bottom" id="bottomLeft"></div>
+      </div>
+
+      <!-- Center Bar -->
+      <div class="bar">
+        <div class="bar-slot" id="barP2"></div>
+        <div class="bar-slot" id="barP1"></div>
+      </div>
+
+      <!-- Right Half (Points 19-24 top, 6-1 bottom) -->
+      <div class="half" id="rightHalf">
+        <div class="row top" id="topRight"></div>
+        <div class="board-dice-overlay" id="diceRight"></div>
+        <div class="row bottom" id="bottomRight"></div>
+      </div>
+
+      <!-- Bear Off & Pip Counter Tray -->
+      <div class="bear-off">
+        <div class="off-tray" id="offP2">
+          <div class="tray-label">BLACK</div>
+          <div class="checker p2 mini"></div>
+          <div class="off-count" id="offCountP2">0 / 15</div>
+          <div class="pip-badge" id="pipP2">Pips: 167</div>
+        </div>
+
+        <div class="off-tray" id="offP1">
+          <div class="tray-label">WHITE</div>
+          <div class="checker p1 mini"></div>
+          <div class="off-count" id="offCountP1">0 / 15</div>
+          <div class="pip-badge" id="pipP1">Pips: 167</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Screen Overlay -->
+    <div class="start-overlay" id="startOverlay">
+      <div class="start-card">
+        <h1>Backgammon</h1>
+        <p>Select mode and start the opening roll</p>
+        <div class="start-options">
+          <select id="startModeSelect">
+            <option value="ai">vs Computer (AI)</option>
+            <option value="pvp">2 Players (Pass &amp; Play)</option>
+          </select>
+          <button class="primary start-btn" id="startGameBtn">Start Game</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="rules.js"></script>
+  <script src="anim.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
