@@ -24,6 +24,7 @@
         <option value="ai">vs AI</option>
         <option value="pvp">2 Players</option>
       </select>
+      <button id="fsBtn" title="Fullscreen Info">⛶</button>
       <button class="primary" id="newGameBtn">New</button>
     </div>
   </header>
@@ -82,10 +83,34 @@
         </div>
       </div>
     </div>
+
+    <!-- Portrait Phone Hint Overlay -->
+    <div class="rotate-overlay" id="rotateOverlay">
+      <div class="start-card">
+        <div class="rotate-icon">📱↻</div>
+        <h2>Rotate iPhone</h2>
+        <p>Turn your phone sideways for the full board view. For true fullscreen without Safari bars, tap <strong>Share → Add to Home Screen</strong>.</p>
+        <button id="dismissRotateBtn">Play Vertical Anyway</button>
+      </div>
+    </div>
   </main>
 
   <script src="rules.js"></script>
   <script src="anim.js"></script>
   <script src="ui.js"></script>
+  <script>
+    document.getElementById('dismissRotateBtn').addEventListener('click', () => {
+      document.getElementById('rotateOverlay').classList.add('dismissed');
+    });
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else {
+        alert('For full-screen on iPhone/iPad without Safari bars:\n\n1. Tap the Share button (square with arrow)\n2. Tap "Add to Home Screen"\n3. Launch Backgammon from your Home Screen!');
+      }
+    });
+  </script>
 </body>
 </html>

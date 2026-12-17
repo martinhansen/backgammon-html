@@ -45,21 +45,24 @@ header {
   padding: 8px 14px;
   background: #1c1f21;
   border-bottom: 1px solid #2e3236;
-  gap: 10px;
-  min-height: 56px;
+  gap: 8px;
+  min-height: 52px;
+  flex-shrink: 0;
 }
 
 .turn-pill {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: #282c30;
   border: 2px solid #454b52;
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .turn-pill.p1-active {
@@ -73,8 +76,8 @@ header {
 }
 
 .turn-dot {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   display: inline-block;
   flex-shrink: 0;
@@ -92,17 +95,18 @@ header {
 
 .controls {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
+  flex-shrink: 0;
 }
 
 button, select {
   background: #37474f;
   color: #fff;
   border: none;
-  border-radius: 10px;
-  padding: 9px 14px;
-  font-size: 15px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -123,7 +127,7 @@ button.primary {
 button.roll-btn {
   background: #ef6c00;
   color: #fff;
-  padding: 9px 18px;
+  padding: 8px 14px;
 }
 
 .game-area {
@@ -131,7 +135,7 @@ button.roll-btn {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 8px 12px;
+  padding: 6px 10px;
   min-height: 0;
   position: relative;
 }
@@ -141,17 +145,17 @@ button.roll-btn {
   height: 100%;
   max-width: 1280px;
   background: var(--frame);
-  border-radius: 14px;
-  padding: 10px;
+  border-radius: 12px;
+  padding: 8px;
   display: grid;
-  grid-template-columns: 6fr 48px 6fr 84px;
-  gap: 8px;
+  grid-template-columns: 6fr 44px 6fr 78px;
+  gap: 6px;
   box-shadow: 0 12px 32px rgba(0,0,0,0.65);
 }
 
 .half {
   background: var(--board);
-  border-radius: 8px;
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -176,12 +180,12 @@ button.roll-btn {
 
 .row.top .point {
   justify-content: flex-start;
-  padding-top: 4px;
+  padding-top: 3px;
 }
 
 .row.bottom .point {
   justify-content: flex-end;
-  padding-bottom: 4px;
+  padding-bottom: 3px;
 }
 
 .point::before {
@@ -222,7 +226,7 @@ button.roll-btn {
   top: 0;
   clip-path: polygon(
     0 0, 100% 0, 50% 100%, 0 0,
-    7px 4px, 50% calc(100% - 9px), calc(100% - 7px) 4px, 7px 4px
+    6px 4px, 50% calc(100% - 8px), calc(100% - 6px) 4px, 6px 4px
   );
 }
 
@@ -230,7 +234,7 @@ button.roll-btn {
   bottom: 0;
   clip-path: polygon(
     50% 0, 0 100%, 100% 100%, 50% 0,
-    50% 9px, calc(100% - 7px) calc(100% - 4px), 7px calc(100% - 4px), 50% 9px
+    50% 8px, calc(100% - 6px) calc(100% - 4px), 6px calc(100% - 4px), 50% 8px
   );
 }
 
@@ -240,7 +244,7 @@ button.roll-btn {
   left: 50%;
   transform: translate(-50%, -50%);
   display: flex;
-  gap: 12px;
+  gap: 10px;
   z-index: 15;
   pointer-events: none;
 }
@@ -253,25 +257,25 @@ button.roll-btn {
 .prompt-pill {
   background: rgba(239, 108, 0, 0.95);
   color: #fff;
-  padding: 10px 18px;
-  border-radius: 12px;
+  padding: 8px 14px;
+  border-radius: 10px;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 14px;
   box-shadow: 0 4px 14px rgba(0,0,0,0.45);
   white-space: nowrap;
 }
 
 .die {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   background: #ffffff;
   color: #111;
-  border-radius: 10px;
+  border-radius: 9px;
   border: 2px solid #bbb;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   box-shadow: 0 4px 10px rgba(0,0,0,0.45);
 }
@@ -289,12 +293,12 @@ button.roll-btn {
 
 .bar {
   background: var(--bar);
-  border-radius: 8px;
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
-  padding: 8px 0;
+  padding: 6px 0;
 }
 
 .bar-slot {
@@ -304,28 +308,28 @@ button.roll-btn {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   cursor: pointer;
 }
 
 .bear-off {
   background: #261714;
-  border-radius: 8px;
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 6px;
+  padding: 5px;
 }
 
 .off-tray {
   height: 48%;
   border: 2px solid rgba(255,255,255,0.12);
-  border-radius: 8px;
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   cursor: pointer;
 }
 
@@ -339,30 +343,30 @@ button.roll-btn {
 }
 
 .tray-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.5px;
   color: #aaa;
 }
 
 .off-count {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   color: #fff;
 }
 
 .pip-badge {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   background: rgba(0,0,0,0.45);
   color: #ffd54f;
-  padding: 3px 7px;
-  border-radius: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
 }
 
 .checker {
   width: 78%;
-  max-width: 48px;
+  max-width: 46px;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   z-index: 2;
@@ -371,14 +375,14 @@ button.roll-btn {
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 14px;
+  font-size: 13px;
   box-shadow: 0 3px 6px rgba(0,0,0,0.45);
   margin-top: -11px;
 }
 
 .checker.mini {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   margin: 0;
 }
 
@@ -414,7 +418,7 @@ button.roll-btn {
   z-index: 5;
 }
 
-/* Floating animated checker (Half Speed: 0.68s) */
+/* Floating animated checker */
 .flying-checker {
   position: fixed;
   margin: 0 !important;
@@ -424,69 +428,9 @@ button.roll-btn {
   transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Subtle flash where a checker just landed */
 .point.just-landed::before,
 .off-tray.just-landed {
   filter: brightness(1.35);
-}
-
-/* Start Game Overlay */
-.start-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(12, 14, 15, 0.72);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 50;
-}
-
-.start-overlay.hidden {
-  display: none;
-}
-
-.start-card {
-  background: #222629;
-  border: 2px solid #454b52;
-  border-radius: 18px;
-  padding: 28px 34px;
-  text-align: center;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
-  max-width: 360px;
-  width: 90%;
-}
-
-.start-card h1 {
-  margin: 0 0 8px 0;
-  font-size: 28px;
-  letter-spacing: 0.5px;
-}
-
-.start-card p {
-  margin: 0 0 22px 0;
-  color: #b0bec5;
-  font-size: 15px;
-}
-
-.start-options {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.start-options select {
-  width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  text-align: center;
-}
-
-.start-btn {
-  width: 100%;
-  padding: 14px;
-  font-size: 18px;
 }
 
 /* Clean centered spin for blank dice */
@@ -495,13 +439,129 @@ button.roll-btn {
 }
 
 @keyframes dieSpin {
-  0% {
-    transform: rotate(0deg) scale(0.85);
+  0% { transform: rotate(0deg) scale(0.85); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Overlays */
+.start-overlay, .rotate-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 14, 15, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.start-overlay.hidden, .rotate-overlay {
+  display: none;
+}
+
+.start-card {
+  background: #222629;
+  border: 2px solid #454b52;
+  border-radius: 16px;
+  padding: 22px 26px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+  max-width: 340px;
+  width: 90%;
+}
+
+.start-card h1, .start-card h2 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+}
+
+.start-card p {
+  margin: 0 0 18px 0;
+  color: #b0bec5;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.rotate-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.start-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.start-options select {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.start-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 17px;
+}
+
+/* Show Rotate Prompt on Portrait Phones */
+@media (max-width: 600px) and (orientation: portrait) {
+  .rotate-overlay:not(.dismissed) {
+    display: flex;
   }
-  50% {
-    transform: rotate(180deg) scale(1.06);
+  header {
+    flex-wrap: wrap;
+    min-height: auto;
+    padding: 6px 8px;
   }
-  100% {
-    transform: rotate(360deg) scale(1);
+  .board-frame {
+    grid-template-columns: 6fr 26px 6fr 52px;
+    padding: 4px;
+    gap: 3px;
+  }
+  .checker {
+    margin-top: -14px;
+  }
+  .row.bottom .checker {
+    margin-bottom: -14px;
+  }
+  .checker.mini {
+    display: none;
+  }
+  .pip-badge {
+    font-size: 9px;
+    padding: 2px 3px;
   }
 }
+
+/* Ultra-Compact Landscape Mode for iPhone */
+@media (max-height: 500px) and (orientation: landscape) {
+  header {
+    min-height: 40px;
+    padding: 4px 10px;
+  }
+  .turn-pill {
+    font-size: 13px;
+    padding: 3px 10px;
+  }
+  button, select {
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+  .game-area {
+    padding: 4px 8px;
+  }
+  .board-frame {
+    grid-template-columns: 6fr 34px 6fr 64px;
+    padding: 6px;
+    gap: 5px;
+  }
+  .checker {
+    max-width: 34px;
+    margin-top: -12px;
+  }
+  .row.bottom .checker {
