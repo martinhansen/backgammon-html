@@ -83,15 +83,17 @@
             <span class="turn-dot p1" id="turnDot"></span>
             <span id="status">Ready</span>
           </div>
-          <button class="roll-btn" id="rollBtn" disabled>Roll</button>
-          <div class="btn-row">
+          <div class="btn-row primary-row">
+            <button class="roll-btn" id="rollBtn" disabled>Roll</button>
             <button id="undoBtn" disabled>Undo</button>
+          </div>
+          <div class="btn-row secondary-row">
+            <select id="modeSelect">
+              <option value="ai">vs AI</option>
+              <option value="pvp">2P</option>
+            </select>
             <button class="primary" id="newGameBtn">New</button>
           </div>
-          <select id="modeSelect">
-            <option value="ai">vs AI</option>
-            <option value="pvp">2P</option>
-          </select>
         </div>
 
         <div class="off-tray" id="offP1">
@@ -102,7 +104,7 @@
           <div class="pip-badge" id="pipP1">Pips: 167</div>
         </div>
 
-        <div class="version-tag" id="versionTag">v10</div>
+        <div class="version-tag" id="versionTag">v11</div>
       </aside>
     </div>
 
@@ -117,7 +119,7 @@
           </select>
           <button class="primary start-btn" id="startGameBtn">Start Game</button>
         </div>
-        <div class="start-version" id="startVersionTag">v10</div>
+        <div class="start-version" id="startVersionTag">v11</div>
       </div>
     </div>
 
