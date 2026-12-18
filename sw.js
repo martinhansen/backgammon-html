@@ -1,6 +1,6 @@
 const GHPATH = '/backgammon-html';
 const APP_PREFIX = 'bg_pwa_';
-const VERSION = 'v8';
+const VERSION = 'v10';
 const CACHE_NAME = APP_PREFIX + VERSION;
 
 const URLS = [
@@ -44,4 +44,10 @@ self.addEventListener('fetch', event => {
         })
         .catch(() => caches.match(event.request))
     );
+});
+
+self.addEventListener('message', event => {
+    if (event.data === 'GET_VERSION' && event.ports[0]) {
+        event.ports[0].postMessage(VERSION);
+    }
 });

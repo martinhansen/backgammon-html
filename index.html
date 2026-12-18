@@ -101,6 +101,8 @@
           </div>
           <div class="pip-badge" id="pipP1">Pips: 167</div>
         </div>
+
+        <div class="version-tag" id="versionTag">v10</div>
       </aside>
     </div>
 
@@ -115,6 +117,7 @@
           </select>
           <button class="primary start-btn" id="startGameBtn">Start Game</button>
         </div>
+        <div class="start-version" id="startVersionTag">v10</div>
       </div>
     </div>
 
@@ -136,8 +139,24 @@
       document.getElementById('rotateOverlay').classList.add('dismissed');
     });
 
+    function showVersion(v) {
+      document.getElementById('versionTag').textContent = v;
+      document.getElementById('startVersionTag').textContent = v;
+    }
+
+    function querySwVersion(worker) {
+      if (!worker) return;
+      const channel = new MessageChannel();
+      channel.port1.onmessage = e => { if (e.data) showVersion(e.data); };
+      worker.postMessage('GET_VERSION', [channel.port2]);
+    }
+
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/backgammon-html/sw.js', { scope: '/backgammon-html/' });
+      navigator.serviceWorker.register('/backgammon-html/sw.js', { scope: '/backgammon-html/' })
+        .then(reg => {
+          querySwVersion(reg.active || reg.installing || reg.waiting);
+        });
+      navigator.serviceWorker.ready.then(reg => querySwVersion(reg.active));
     }
   </script>
 </body>

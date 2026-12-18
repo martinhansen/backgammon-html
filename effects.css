@@ -48,3 +48,20 @@ button.roll-btn { background: linear-gradient(180deg, #f57c24 0%, var(--accent-o
 .start-options { display: flex; flex-direction: column; gap: 12px; }
 @media (max-width: 600px) and (orientation: portrait) { .rotate-overlay:not(.dismissed) { display: flex; } .board-frame { grid-template-columns: 6fr 24px 6fr 94px; padding: 4px; gap: 3px; } }
 @media (max-height: 500px) and (orientation: landscape) { .board-frame { grid-template-columns: 6fr 32px 6fr 112px; padding: 6px; gap: 5px; } .checker { max-width: 36px; margin-top: -12px; } .row.bottom .checker { margin-bottom: -12px; } .die { width: 34px; height: 34px; font-size: 18px; } }
+.version-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.35);
+    text-align: center;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    padding-top: 1px;
+}
+
+.start-version {
+    margin-top: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 0.6px;
+}
