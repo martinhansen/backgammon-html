@@ -2,15 +2,15 @@
   "name": "Backgammon",
   "short_name": "Backgammon",
   "description": "Offline Backgammon for iPad and iPhone",
-  "scope": "/backgammon/",
-  "start_url": "/backgammon/",
+  "scope": "/backgammon-html/",
+  "start_url": "/backgammon-html/",
   "background_color": "#121415",
   "theme_color": "#1c1f21",
   "display": "standalone",
   "orientation": "any",
   "icons": [
     {
-      "src": "/backgammon/icon.svg",
+      "src": "/backgammon-html/icon.svg",
       "type": "image/svg+xml",
       "sizes": "512x512"
     }

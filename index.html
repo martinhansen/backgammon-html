@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="Backgammon">
   <meta name="theme-color" content="#1c1f21">
   <title>Backgammon</title>
-  <link rel="manifest" href="/backgammon/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/backgammon/icon.svg">
+  <link rel="manifest" href="/backgammon-html/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/backgammon-html/icon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -117,7 +117,7 @@
     });
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/backgammon/sw.js', { scope: '/backgammon/' });
+      navigator.serviceWorker.register('/backgammon-html/sw.js', { scope: '/backgammon-html/' });
     }
   </script>
 </body>

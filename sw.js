@@ -1,4 +1,4 @@
-const GHPATH = '/backgammon';
+const GHPATH = '/backgammon-html';
 const APP_PREFIX = 'bg_pwa_';
 const VERSION = 'v1';
 const CACHE_NAME = APP_PREFIX + VERSION;
