@@ -18,13 +18,11 @@
       c.height = 512;
       const ctx = c.getContext('2d');
 
-      // Outer wood frame & board background
       ctx.fillStyle = '#3e2723';
       ctx.fillRect(0, 0, 512, 512);
       ctx.fillStyle = '#d7ccc8';
       ctx.fillRect(36, 36, 440, 440);
 
-      // Triangles
       const tri = (x1, y1, x2, y2, x3, y3, color) => {
         ctx.fillStyle = color;
         ctx.beginPath();
@@ -41,7 +39,6 @@
       tri(212, 476, 300, 476, 256, 272, '#5d4037');
       tri(344, 476, 432, 476, 388, 272, '#a1887f');
 
-      // Checkers
       const checker = (cx, cy, fill, stroke) => {
         ctx.beginPath();
         ctx.arc(cx, cy, 38, 0, Math.PI * 2);
@@ -75,34 +72,29 @@
         <option value="ai">vs AI</option>
         <option value="pvp">2 Players</option>
       </select>
-      <button id="fsBtn" title="Fullscreen Info">⛶</button>
       <button class="primary" id="newGameBtn">New</button>
     </div>
   </header>
 
   <main class="game-area">
     <div class="board-frame">
-      <!-- Left Half (Points 13-18 top, 12-7 bottom) -->
       <div class="half" id="leftHalf">
         <div class="row top" id="topLeft"></div>
         <div class="board-dice-overlay" id="diceLeft"></div>
         <div class="row bottom" id="bottomLeft"></div>
       </div>
 
-      <!-- Center Bar -->
       <div class="bar">
         <div class="bar-slot" id="barP2"></div>
         <div class="bar-slot" id="barP1"></div>
       </div>
 
-      <!-- Right Half (Points 19-24 top, 6-1 bottom) -->
       <div class="half" id="rightHalf">
         <div class="row top" id="topRight"></div>
         <div class="board-dice-overlay" id="diceRight"></div>
         <div class="row bottom" id="bottomRight"></div>
       </div>
 
-      <!-- Bear Off & Pip Counter Tray -->
       <div class="bear-off">
         <div class="off-tray" id="offP2">
           <div class="tray-label">BLACK</div>
@@ -120,7 +112,6 @@
       </div>
     </div>
 
-    <!-- Start Screen Overlay -->
     <div class="start-overlay" id="startOverlay">
       <div class="start-card">
         <h1>Backgammon</h1>
@@ -135,12 +126,11 @@
       </div>
     </div>
 
-    <!-- Portrait Phone Hint Overlay -->
     <div class="rotate-overlay" id="rotateOverlay">
       <div class="start-card">
         <div class="rotate-icon">📱↻</div>
         <h2>Rotate iPhone</h2>
-        <p>Turn your phone sideways for the full board view. For true fullscreen without Safari bars, tap <strong>Share → Add to Home Screen</strong>.</p>
+        <p>Turn your phone sideways for the full board view.</p>
         <button id="dismissRotateBtn">Play Vertical Anyway</button>
       </div>
     </div>
@@ -152,16 +142,6 @@
   <script>
     document.getElementById('dismissRotateBtn').addEventListener('click', () => {
       document.getElementById('rotateOverlay').classList.add('dismissed');
-    });
-
-    document.getElementById('fsBtn').addEventListener('click', () => {
-      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else if (document.fullscreenElement) {
-        document.exitFullscreen();
-      } else {
-        alert('For full-screen on iPhone/iPad without Safari bars:\n\n1. Tap the Share button (square with arrow)\n2. Tap "Add to Home Screen"\n3. Launch Backgammon from your Home Screen!');
-      }
     });
 
     if ('serviceWorker' in navigator) {

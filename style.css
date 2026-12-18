@@ -210,7 +210,6 @@ button.roll-btn {
 .point.dark::before { background: var(--tri-dark); }
 .point.light::before { background: var(--tri-light); }
 
-/* Static solid triangle border outline (#ffe96b) for all legal moves */
 .point.valid::after {
   content: "";
   position: absolute;
@@ -418,7 +417,6 @@ button.roll-btn {
   z-index: 5;
 }
 
-/* Floating animated checker */
 .flying-checker {
   position: fixed;
   margin: 0 !important;
@@ -433,7 +431,6 @@ button.roll-btn {
   filter: brightness(1.35);
 }
 
-/* Clean centered spin for blank dice */
 .die.spinning {
   animation: dieSpin 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
@@ -444,7 +441,6 @@ button.roll-btn {
   100% { transform: rotate(360deg) scale(1); }
 }
 
-/* Overlays */
 .start-overlay, .rotate-overlay {
   position: absolute;
   inset: 0;
@@ -508,7 +504,6 @@ button.roll-btn {
   font-size: 17px;
 }
 
-/* Show Rotate Prompt on Portrait Phones */
 @media (max-width: 600px) and (orientation: portrait) {
   .rotate-overlay:not(.dismissed) {
     display: flex;
@@ -538,7 +533,6 @@ button.roll-btn {
   }
 }
 
-/* Ultra-Compact Landscape Mode for iPhone */
 @media (max-height: 500px) and (orientation: landscape) {
   header {
     min-height: 40px;
