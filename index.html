@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Backgammon">
-  <meta name="theme-color" content="#1c1f21">
+  <meta name="theme-color" content="#2c1a12">
   <title>Backgammon</title>
   <link rel="manifest" href="/backgammon-html/manifest.webmanifest">
   <link id="appleIcon" rel="apple-touch-icon" sizes="512x512" href="">
@@ -18,20 +18,15 @@
       c.width = 512;
       c.height = 512;
       const ctx = c.getContext('2d');
-
       ctx.fillStyle = '#3e2723';
       ctx.fillRect(0, 0, 512, 512);
       ctx.fillStyle = '#d7ccc8';
       ctx.fillRect(36, 36, 440, 440);
-
       const tri = (x1, y1, x2, y2, x3, y3, color) => {
         ctx.fillStyle = color;
         ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.lineTo(x3, y3);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3);
+        ctx.closePath(); ctx.fill();
       };
       tri(80, 36, 168, 36, 124, 240, '#5d4037');
       tri(212, 36, 300, 36, 256, 240, '#a1887f');
@@ -39,43 +34,21 @@
       tri(80, 476, 168, 476, 124, 272, '#a1887f');
       tri(212, 476, 300, 476, 256, 272, '#5d4037');
       tri(344, 476, 432, 476, 388, 272, '#a1887f');
-
       const checker = (cx, cy, fill, stroke) => {
         ctx.beginPath();
         ctx.arc(cx, cy, 38, 0, Math.PI * 2);
-        ctx.fillStyle = fill;
-        ctx.fill();
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = stroke;
-        ctx.stroke();
+        ctx.fillStyle = fill; ctx.fill();
+        ctx.lineWidth = 6; ctx.strokeStyle = stroke; ctx.stroke();
       };
       checker(124, 110, '#f5f5f5', '#bdbdbd');
       checker(124, 195, '#f5f5f5', '#bdbdbd');
       checker(388, 402, '#212121', '#000000');
       checker(388, 317, '#212121', '#000000');
-
       document.getElementById('appleIcon').href = c.toDataURL('image/png');
     })();
   </script>
 </head>
 <body>
-
-  <header>
-    <div class="turn-pill" id="turnPill">
-      <span class="turn-dot p1" id="turnDot"></span>
-      <span id="status">Ready to Play</span>
-    </div>
-
-    <div class="controls">
-      <button class="roll-btn" id="rollBtn" disabled>Roll Dice</button>
-      <button id="undoBtn" disabled>Undo</button>
-      <select id="modeSelect">
-        <option value="ai">vs AI</option>
-        <option value="pvp">2 Players</option>
-      </select>
-      <button class="primary" id="newGameBtn">New</button>
-    </div>
-  </header>
 
   <main class="game-area">
     <div class="board-frame">
@@ -96,21 +69,39 @@
         <div class="row bottom" id="bottomRight"></div>
       </div>
 
-      <div class="bear-off">
+      <aside class="side-panel">
         <div class="off-tray" id="offP2">
-          <div class="tray-label">BLACK</div>
-          <div class="checker p2 mini"></div>
-          <div class="off-count" id="offCountP2">0 / 15</div>
+          <div class="tray-header">
+            <span class="tray-label">BLACK</span>
+            <span class="off-count" id="offCountP2">0/15</span>
+          </div>
           <div class="pip-badge" id="pipP2">Pips: 167</div>
         </div>
 
+        <div class="dock-controls">
+          <div class="turn-pill" id="turnPill">
+            <span class="turn-dot p1" id="turnDot"></span>
+            <span id="status">Ready</span>
+          </div>
+          <button class="roll-btn" id="rollBtn" disabled>Roll</button>
+          <div class="btn-row">
+            <button id="undoBtn" disabled>Undo</button>
+            <button class="primary" id="newGameBtn">New</button>
+          </div>
+          <select id="modeSelect">
+            <option value="ai">vs AI</option>
+            <option value="pvp">2P</option>
+          </select>
+        </div>
+
         <div class="off-tray" id="offP1">
-          <div class="tray-label">WHITE</div>
-          <div class="checker p1 mini"></div>
-          <div class="off-count" id="offCountP1">0 / 15</div>
+          <div class="tray-header">
+            <span class="tray-label">WHITE</span>
+            <span class="off-count" id="offCountP1">0/15</span>
+          </div>
           <div class="pip-badge" id="pipP1">Pips: 167</div>
         </div>
-      </div>
+      </aside>
     </div>
 
     <div class="start-overlay" id="startOverlay">
