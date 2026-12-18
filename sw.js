@@ -1,12 +1,13 @@
 const GHPATH = '/backgammon-html';
 const APP_PREFIX = 'bg_pwa_';
-const VERSION = 'v6';
+const VERSION = 'v8';
 const CACHE_NAME = APP_PREFIX + VERSION;
 
 const URLS = [
     `${GHPATH}/`,
 `${GHPATH}/index.html`,
 `${GHPATH}/style.css`,
+`${GHPATH}/effects.css`,
 `${GHPATH}/rules.js`,
 `${GHPATH}/anim.js`,
 `${GHPATH}/ui.js`,
@@ -33,7 +34,6 @@ self.addEventListener('activate', event => {
     self.clients.claim();
 });
 
-// Network-First: always fetch latest when online, fall back to cache offline
 self.addEventListener('fetch', event => {
     event.respondWith(
         fetch(event.request)
