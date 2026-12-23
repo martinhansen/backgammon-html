@@ -1,6 +1,6 @@
 const GHPATH = '/backgammon-html';
 const APP_PREFIX = 'bg_pwa_';
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CACHE_NAME = APP_PREFIX + VERSION;
 
 const URLS = [
