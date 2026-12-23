@@ -1,6 +1,22 @@
 let isAnimating = false;
 let lastLandedPoint = null;
 
+const animationStyles = document.createElement('style');
+animationStyles.textContent = `
+    .flying-checker { will-change: transform; transition-timing-function: cubic-bezier(.2, .75, .25, 1) !important; }
+    .point::before, .off-tray { transition: filter 180ms ease-out, transform 180ms ease-out; }
+    .point.just-landed::before, .off-tray.just-landed { animation: checkerLand 280ms ease-out; }
+    .die.spinning { will-change: transform; }
+    .die.die-landed { animation: dieLand 180ms cubic-bezier(.2, .8, .25, 1); }
+    @keyframes checkerLand { 0% { filter: brightness(1.55); } 100% { filter: brightness(1.28); } }
+    @keyframes dieLand { 0% { transform: translateY(-5px) scale(1.08); } 65% { transform: translateY(1px) scale(.97); } 100% { transform: translateY(0) scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+        .flying-checker { transition-duration: 1ms !important; }
+        .point::before, .off-tray, .die.spinning, .die.die-landed { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+    }
+`;
+document.head.appendChild(animationStyles);
+
 function getLocationElement(idx) {
     if (idx === 25) return document.getElementById('barP1');
     if (idx === 0) return document.getElementById('barP2');
@@ -66,7 +82,10 @@ function animateStep(move, player) {
         flyer.style.transitionDuration = `${duration}ms`;
         flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.04)`;
 
+        let finished = false;
         const finish = () => {
+            if (finished) return;
+            finished = true;
             flyer.remove();
             if (sourceChecker) sourceChecker.style.opacity = '';
             resolve();
