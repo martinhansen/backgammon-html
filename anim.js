@@ -156,30 +156,46 @@ function animateDiceRoll(player, finalRolls) {
         container.appendChild(d2El);
 
         let tick = 0;
-        const ticker = setInterval(() => {
-            d1El.textContent = rollDie();
-            d2El.textContent = rollDie();
-            d1El.style.transform = `translateY(${tick % 2 ? -2 : 2}px) rotate(${tick % 2 ? -4 : 4}deg)`;
-            d2El.style.transform = `translateY(${tick % 2 ? 2 : -2}px) rotate(${tick % 2 ? 4 : -4}deg)`;
-            tick++;
-        }, 65);
+        let ticker;
+        let spinFallback;
+        let landingFallback;
+        let rollFinished = false;
+        let landingFinished = false;
 
-        setTimeout(() => {
-            clearInterval(ticker);
+        const finishLanding = () => {
+            if (landingFinished) return;
+            landingFinished = true;
+            clearTimeout(landingFallback);
+            d1El.classList.remove('die-landed');
+            d2El.classList.remove('die-landed');
+            isAnimating = false;
+            resolve();
+        };
+
+        const finishRoll = () => {
+            if (rollFinished) return;
+            rollFinished = true;
+            clearTimeout(ticker);
+            clearTimeout(spinFallback);
             d1El.classList.remove('spinning');
             d2El.classList.remove('spinning');
-            d1El.style.transform = '';
-            d2El.style.transform = '';
             d1El.textContent = finalRolls.at(0);
             d2El.textContent = finalRolls.at(1);
+            d1El.addEventListener('animationend', finishLanding, { once: true });
             d1El.classList.add('die-landed');
             d2El.classList.add('die-landed');
-            setTimeout(() => {
-                d1El.classList.remove('die-landed');
-                d2El.classList.remove('die-landed');
-                isAnimating = false;
-                resolve();
-            }, 150);
-        }, 380);
+            landingFallback = setTimeout(finishLanding, 250);
+        };
+
+        const tickDice = () => {
+            d1El.textContent = rollDie();
+            d2El.textContent = rollDie();
+            ticker = setTimeout(tickDice, Math.min(140, 50 + tick * 12));
+            tick++;
+        };
+
+        d1El.addEventListener('animationend', finishRoll, { once: true });
+        spinFallback = setTimeout(finishRoll, 750);
+        tickDice();
     });
 }
