@@ -29,6 +29,10 @@ function getTargetCoords(idx, player) {
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
 }
 
+function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 function animateStep(move, player) {
     return new Promise(resolve => {
         const fromEl = getLocationElement(move.from);
@@ -57,13 +61,19 @@ function animateStep(move, player) {
 
         const dx = end.x - start.x;
         const dy = end.y - start.y;
-        flyer.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
+        const distance = Math.hypot(dx, dy);
+        const duration = Math.min(520, Math.max(280, 260 + distance * 0.22));
+        flyer.style.transitionDuration = `${duration}ms`;
+        flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.04)`;
 
-        setTimeout(() => {
+        const finish = () => {
             flyer.remove();
             if (sourceChecker) sourceChecker.style.opacity = '';
             resolve();
-        }, 700);
+        };
+
+        flyer.addEventListener('transitionend', finish, { once: true });
+        setTimeout(finish, duration + 80);
     });
 }
 
@@ -76,6 +86,7 @@ async function executeAnimatedSteps(steps, player) {
         applyMove(state, step, player);
         lastLandedPoint = step.to;
         render();
+        await wait(55);
     }
 
     isAnimating = false;
@@ -83,7 +94,7 @@ async function executeAnimatedSteps(steps, player) {
     setTimeout(() => {
         lastLandedPoint = null;
         render();
-    }, 800);
+    }, 650);
 }
 
 function animateDiceRoll(player, finalRolls) {
@@ -111,19 +122,31 @@ function animateDiceRoll(player, finalRolls) {
         container.appendChild(d1El);
         container.appendChild(d2El);
 
+        let tick = 0;
         const ticker = setInterval(() => {
             d1El.textContent = rollDie();
             d2El.textContent = rollDie();
-        }, 75);
+            d1El.style.transform = `translateY(${tick % 2 ? -2 : 2}px) rotate(${tick % 2 ? -4 : 4}deg)`;
+            d2El.style.transform = `translateY(${tick % 2 ? 2 : -2}px) rotate(${tick % 2 ? 4 : -4}deg)`;
+            tick++;
+        }, 65);
 
         setTimeout(() => {
             clearInterval(ticker);
             d1El.classList.remove('spinning');
             d2El.classList.remove('spinning');
+            d1El.style.transform = '';
+            d2El.style.transform = '';
             d1El.textContent = finalRolls.at(0);
             d2El.textContent = finalRolls.at(1);
-            isAnimating = false;
-            resolve();
-        }, 460);
+            d1El.classList.add('die-landed');
+            d2El.classList.add('die-landed');
+            setTimeout(() => {
+                d1El.classList.remove('die-landed');
+                d2El.classList.remove('die-landed');
+                isAnimating = false;
+                resolve();
+            }, 150);
+        }, 380);
     });
 }
