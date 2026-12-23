@@ -234,6 +234,60 @@ function renderCheckers(container, count, player, isSelected) {
   }
 }
 
+function createDieElement(value, player, rolling = false) {
+  const die = document.createElement('div');
+  die.className = player === 1 ? 'die' : 'die p2-die';
+
+  const orientation = {
+    1: [0, 0],
+    2: [0, -90],
+    3: [-90, 0],
+    4: [90, 0],
+    5: [0, 90],
+    6: [0, 180]
+  }[value];
+
+  const cube = document.createElement('div');
+  cube.className = 'die-cube';
+  cube.style.transform = `rotateX(${orientation[0]}deg) rotateY(${orientation[1]}deg)`;
+  cube.style.setProperty('--roll-x', `${720 + orientation[0]}deg`);
+  cube.style.setProperty('--roll-y', `${720 + orientation[1]}deg`);
+  cube.style.setProperty('--roll-z', '360deg');
+
+  const faces = [
+    ['front', 1], ['back', 6], ['right', 2],
+    ['left', 5], ['top', 3], ['bottom', 4]
+  ];
+  const pipPositions = {
+    1: [[2, 2]],
+    2: [[1, 1], [3, 3]],
+    3: [[1, 1], [2, 2], [3, 3]],
+    4: [[1, 1], [1, 3], [3, 1], [3, 3]],
+    5: [[1, 1], [1, 3], [2, 2], [3, 1], [3, 3]],
+    6: [[1, 1], [2, 1], [3, 1], [1, 3], [2, 3], [3, 3]]
+  };
+
+  faces.forEach(([side, faceValue]) => {
+    const face = document.createElement('div');
+    face.className = `die-face ${side}`;
+    pipPositions[faceValue].forEach(([row, column]) => {
+      const pip = document.createElement('span');
+      pip.className = 'die-pip';
+      pip.style.gridRow = row;
+      pip.style.gridColumn = column;
+      face.appendChild(pip);
+    });
+    cube.appendChild(face);
+  });
+
+  if (rolling) {
+    die.classList.add('rolling');
+    cube.classList.add('rolling');
+  }
+  die.appendChild(cube);
+  return die;
+}
+
 function renderBoardDice() {
   if (isAnimating) return;
 
@@ -257,14 +311,12 @@ function renderBoardDice() {
 
   const usedCopy = [...state.usedDice];
   state.dice.forEach(d => {
-    const dieEl = document.createElement('div');
-    dieEl.className = state.turn === 1 ? 'die' : 'die p2-die';
+    const dieEl = createDieElement(d, state.turn);
     const usedIdx = usedCopy.indexOf(d);
     if (usedIdx !== -1) {
       dieEl.classList.add('used');
       usedCopy.splice(usedIdx, 1);
     }
-    dieEl.textContent = d;
     targetContainer.appendChild(dieEl);
   });
 }
