@@ -63,12 +63,7 @@ button.roll-btn { background: linear-gradient(180deg, #f57c24 0%, var(--accent-o
 .flying-checker { position: fixed; margin: 0 !important; z-index: 9999; pointer-events: none; box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65); transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1); }
 .point.just-landed::before, .off-tray.just-landed { filter: brightness(1.28); }
 .die.spinning { animation: dieSpin 0.65s cubic-bezier(0.42, 0, 0.58, 1) forwards; }
-@keyframes dieSpin {
-    0% { transform: rotate(0deg) scale(0.85); }
-    35% { transform: rotate(270deg) translateY(-4px) scale(1.06); }
-    70% { transform: rotate(540deg) translateY(1px) scale(0.96); }
-    100% { transform: rotate(720deg) translateY(0) scale(1); }
-}
+@keyframes dieSpin { from { transform: rotate(0deg) scale(0.85); } to { transform: rotate(720deg) scale(1); } }
 .start-overlay, .rotate-overlay { position: absolute; inset: 0; background: rgba(10, 12, 14, 0.76); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 50; }
 .start-overlay.hidden, .rotate-overlay { display: none; }
 .start-card { background: linear-gradient(180deg, #25292e 0%, #1b1e22 100%); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; padding: 26px 30px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8); max-width: 340px; width: 90%; }

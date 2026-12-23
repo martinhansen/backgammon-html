@@ -7,12 +7,10 @@ animationStyles.textContent = `
     .point::before, .off-tray { transition: filter 180ms ease-out, transform 180ms ease-out; }
     .point.just-landed::before, .off-tray.just-landed { animation: checkerLand 280ms ease-out; }
     .die.spinning { will-change: transform; }
-    .die.die-landed { animation: dieLand 180ms cubic-bezier(.2, .8, .25, 1); }
     @keyframes checkerLand { 0% { filter: brightness(1.55); } 100% { filter: brightness(1.28); } }
-    @keyframes dieLand { 0% { transform: translateY(-5px) scale(1.08); } 65% { transform: translateY(1px) scale(.97); } 100% { transform: translateY(0) scale(1); } }
     @media (prefers-reduced-motion: reduce) {
         .flying-checker { transition-duration: 1ms !important; }
-        .point::before, .off-tray, .die.spinning, .die.die-landed { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+        .point::before, .off-tray, .die.spinning { animation-duration: 1ms !important; transition-duration: 1ms !important; }
     }
 `;
 document.head.appendChild(animationStyles);
@@ -158,19 +156,7 @@ function animateDiceRoll(player, finalRolls) {
         let tick = 0;
         let ticker;
         let spinFallback;
-        let landingFallback;
         let rollFinished = false;
-        let landingFinished = false;
-
-        const finishLanding = () => {
-            if (landingFinished) return;
-            landingFinished = true;
-            clearTimeout(landingFallback);
-            d1El.classList.remove('die-landed');
-            d2El.classList.remove('die-landed');
-            isAnimating = false;
-            resolve();
-        };
 
         const finishRoll = () => {
             if (rollFinished) return;
@@ -181,10 +167,8 @@ function animateDiceRoll(player, finalRolls) {
             d2El.classList.remove('spinning');
             d1El.textContent = finalRolls.at(0);
             d2El.textContent = finalRolls.at(1);
-            d1El.addEventListener('animationend', finishLanding, { once: true });
-            d1El.classList.add('die-landed');
-            d2El.classList.add('die-landed');
-            landingFallback = setTimeout(finishLanding, 250);
+            isAnimating = false;
+            resolve();
         };
 
         const tickDice = () => {
