@@ -3,7 +3,7 @@ let lastLandedPoint = null;
 
 const animationStyles = document.createElement('style');
 animationStyles.textContent = `
-    .flying-checker { will-change: transform; transition-timing-function: cubic-bezier(.2, .75, .25, 1) !important; }
+    .flying-checker { will-change: transform; transition-timing-function: cubic-bezier(.42, 0, .58, 1) !important; }
     .point::before, .off-tray { transition: filter 180ms ease-out, transform 180ms ease-out; }
     .point.just-landed::before, .off-tray.just-landed { animation: checkerLand 280ms ease-out; }
     .die.spinning { will-change: transform; }
@@ -93,7 +93,7 @@ function animateStep(move, player) {
         const dx = end.x - start.x;
         const dy = end.y - start.y;
         const distance = Math.hypot(dx, dy);
-        const duration = Math.round(Math.min(520, Math.max(280, 260 + distance * 0.22)) * 1.15);
+        const duration = Math.round(Math.min(520, Math.max(280, 260 + distance * 0.22)) * 1.25);
         flyer.style.transitionDuration = `${duration}ms`;
         flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.04)`;
 
