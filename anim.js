@@ -25,11 +25,30 @@ function getLocationElement(idx) {
     return document.querySelector(`.point[data-idx="${idx}"]`);
 }
 
-function getTargetCoords(idx, player) {
+function getTargetCoords(idx, player, forLanding = false) {
     const el = getLocationElement(idx);
     if (!el) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
     const checkers = el.querySelectorAll(`.checker.p${player}`);
+    if (forLanding && checkers.length < 5 && (el.classList.contains('point') || el.classList.contains('bar-slot'))) {
+        const displaced = [];
+        if (el.classList.contains('point')) {
+            el.querySelectorAll('.checker').forEach(checker => {
+                if (!checker.classList.contains(`p${player}`)) {
+                    checker.remove();
+                    displaced.push(checker);
+                }
+            });
+        }
+        const preview = document.createElement('div');
+        preview.className = `checker p${player}`;
+        el.appendChild(preview);
+        const rect = preview.getBoundingClientRect();
+        preview.remove();
+        displaced.forEach(checker => el.appendChild(checker));
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    }
+
     if (checkers.length > 0) {
         const r = checkers[checkers.length - 1].getBoundingClientRect();
         return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
@@ -45,15 +64,11 @@ function getTargetCoords(idx, player) {
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
 }
 
-function wait(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-}
-
 function animateStep(move, player) {
     return new Promise(resolve => {
         const fromEl = getLocationElement(move.from);
         const start = getTargetCoords(move.from, player);
-        const end = getTargetCoords(move.to, player);
+        const end = getTargetCoords(move.to, player, true);
 
         let sourceChecker = null;
         if (fromEl) {
@@ -105,7 +120,6 @@ async function executeAnimatedSteps(steps, player) {
         applyMove(state, step, player);
         lastLandedPoint = step.to;
         render();
-        await wait(55);
     }
 
     isAnimating = false;
