@@ -93,7 +93,7 @@ function animateStep(move, player) {
         const dx = end.x - start.x;
         const dy = end.y - start.y;
         const distance = Math.hypot(dx, dy);
-        const duration = Math.min(520, Math.max(280, 260 + distance * 0.22));
+        const duration = Math.round(Math.min(520, Math.max(280, 260 + distance * 0.22)) * 1.15);
         flyer.style.transitionDuration = `${duration}ms`;
         flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.04)`;
 
