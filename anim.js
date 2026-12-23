@@ -6,11 +6,11 @@ animationStyles.textContent = `
     .flying-checker { will-change: transform; transition-timing-function: cubic-bezier(.42, 0, .58, 1) !important; }
     .point::before, .off-tray { transition: filter 180ms ease-out, transform 180ms ease-out; }
     .point.just-landed::before, .off-tray.just-landed { animation: checkerLand 280ms ease-out; }
-    .die.spinning { will-change: transform; }
+    .die.rolling, .die-cube.rolling { will-change: transform; }
     @keyframes checkerLand { 0% { filter: brightness(1.55); } 100% { filter: brightness(1.28); } }
     @media (prefers-reduced-motion: reduce) {
         .flying-checker { transition-duration: 1ms !important; }
-        .point::before, .off-tray, .die.spinning { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+        .point::before, .off-tray, .die.rolling, .die-cube.rolling { animation-duration: 1ms !important; transition-duration: 1ms !important; }
     }
 `;
 document.head.appendChild(animationStyles);
@@ -141,45 +141,30 @@ function animateDiceRoll(player, finalRolls) {
         rightEl.classList.remove('clickable');
 
         const container = player === 1 ? rightEl : leftEl;
-        const baseClass = player === 1 ? 'die' : 'die p2-die';
-
-        const d1El = document.createElement('div');
-        const d2El = document.createElement('div');
-        d1El.className = `${baseClass} spinning`;
-        d2El.className = `${baseClass} spinning`;
-        d1El.textContent = rollDie();
-        d2El.textContent = rollDie();
+        const d1El = createDieElement(finalRolls.at(0), player, true);
+        const d2El = createDieElement(finalRolls.at(1), player, true);
 
         container.appendChild(d1El);
         container.appendChild(d2El);
 
-        let tick = 0;
-        let ticker;
-        let spinFallback;
+        const d1Cube = d1El.querySelector('.die-cube');
+        const d2Cube = d2El.querySelector('.die-cube');
+        let fallback;
         let rollFinished = false;
 
         const finishRoll = () => {
             if (rollFinished) return;
             rollFinished = true;
-            clearTimeout(ticker);
-            clearTimeout(spinFallback);
-            d1El.classList.remove('spinning');
-            d2El.classList.remove('spinning');
-            d1El.textContent = finalRolls.at(0);
-            d2El.textContent = finalRolls.at(1);
+            clearTimeout(fallback);
+            d1El.classList.remove('rolling');
+            d2El.classList.remove('rolling');
+            d1Cube.classList.remove('rolling');
+            d2Cube.classList.remove('rolling');
             isAnimating = false;
             resolve();
         };
 
-        const tickDice = () => {
-            d1El.textContent = rollDie();
-            d2El.textContent = rollDie();
-            ticker = setTimeout(tickDice, Math.min(140, 50 + tick * 12));
-            tick++;
-        };
-
-        d1El.addEventListener('animationend', finishRoll, { once: true });
-        spinFallback = setTimeout(finishRoll, 750);
-        tickDice();
+        d1Cube.addEventListener('animationend', finishRoll, { once: true });
+        fallback = setTimeout(finishRoll, 1000);
     });
 }

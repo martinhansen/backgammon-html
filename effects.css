@@ -62,8 +62,13 @@ button.roll-btn { background: linear-gradient(180deg, #f57c24 0%, var(--accent-o
 .checker.selected { outline: 3px solid var(--selected); box-shadow: 0 0 14px rgba(255, 152, 0, 0.75); z-index: 5; }
 .flying-checker { position: fixed; margin: 0 !important; z-index: 9999; pointer-events: none; box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65); transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1); }
 .point.just-landed::before, .off-tray.just-landed { filter: brightness(1.28); }
-.die.spinning { animation: dieSpin 0.65s cubic-bezier(0.42, 0, 0.58, 1) forwards; }
-@keyframes dieSpin { from { transform: rotate(0deg) scale(0.85); } to { transform: rotate(720deg) scale(1); } }
+.die.rolling { animation: dieToss 0.82s cubic-bezier(0.42, 0, 0.58, 1) forwards; }
+.die-cube.rolling { animation: dieRoll 0.82s cubic-bezier(0.42, 0, 0.58, 1) forwards; }
+@keyframes dieToss { from { transform: translateY(-7px) scale(0.9); } to { transform: translateY(0) scale(1); } }
+@keyframes dieRoll {
+    from { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.85); }
+    to { transform: rotateX(var(--roll-x)) rotateY(var(--roll-y)) rotateZ(var(--roll-z)) scale(1); }
+}
 .start-overlay, .rotate-overlay { position: absolute; inset: 0; background: rgba(10, 12, 14, 0.76); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 50; }
 .start-overlay.hidden, .rotate-overlay { display: none; }
 .start-card { background: linear-gradient(180deg, #25292e 0%, #1b1e22 100%); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; padding: 26px 30px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8); max-width: 340px; width: 90%; }
@@ -78,6 +83,8 @@ button.roll-btn { background: linear-gradient(180deg, #f57c24 0%, var(--accent-o
     .board-frame { grid-template-columns: 6fr 30px 6fr 122px; padding: 6px; gap: 5px; }
     .checker { max-width: 36px; margin-top: -12px; }
     .row.bottom .checker { margin-bottom: -12px; }
-    .die { width: 34px; height: 34px; font-size: 18px; }
+    .die { --die-size: 34px; --die-depth: 17px; }
+    .die-face { padding: 5px; }
+    .die-pip { width: 5px; height: 5px; }
     .turn-pill span:last-child { -webkit-line-clamp: 1; }
 }
